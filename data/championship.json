@@ -1,6 +1,6 @@
 {
     "season": 2026,
-    "current_race": 11,
+    "current_race": 12,
     "races": [
         {
             "race": "Australian GP",
@@ -2797,6 +2797,220 @@
                     "Pozice": 22,
                     "Jezdec": "Albon",
                     "Tým": "Williams",
+                    "Body závod": 0,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 0
+                }
+            ]
+        },
+        {
+            "race": "Belgian GP",
+            "race_number": 12,
+            "sprint": false,
+            "sprint_wet": false,
+            "race_wet": false,
+            "sprint_results": [],
+            "bonuses": {
+                "fastest_lap": "Luky ladič ^^",
+                "driver_of_day": "Cpt. Franz Hermann",
+                "most_overtakes": "Cpt. Franz Hermann",
+                "cleanest_driver": "Luky ladič ^^"
+            },
+            "results": [
+                {
+                    "Pozice": 1,
+                    "Jezdec": "Luky ladič ^^",
+                    "Tým": "Audi",
+                    "Body závod": 25,
+                    "Body sprint": 0,
+                    "Bonusy": 2,
+                    "Body": 27
+                },
+                {
+                    "Pozice": 2,
+                    "Jezdec": "Marshall",
+                    "Tým": "Cadillac",
+                    "Body závod": 18,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 18
+                },
+                {
+                    "Pozice": 3,
+                    "Jezdec": "Cpt. Franz Hermann",
+                    "Tým": "Aston Martin",
+                    "Body závod": 15,
+                    "Body sprint": 0,
+                    "Bonusy": 2,
+                    "Body": 17
+                },
+                {
+                    "Pozice": 4,
+                    "Jezdec": "Bearman",
+                    "Tým": "Haas",
+                    "Body závod": 12,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 12
+                },
+                {
+                    "Pozice": 5,
+                    "Jezdec": "Hamilton",
+                    "Tým": "Ferrari",
+                    "Body závod": 10,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 10
+                },
+                {
+                    "Pozice": 6,
+                    "Jezdec": "Gasly",
+                    "Tým": "Alpine",
+                    "Body závod": 8,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 8
+                },
+                {
+                    "Pozice": 7,
+                    "Jezdec": "Alonso",
+                    "Tým": "Aston Martin",
+                    "Body závod": 6,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 6
+                },
+                {
+                    "Pozice": 8,
+                    "Jezdec": "Colapinto",
+                    "Tým": "Alpine",
+                    "Body závod": 4,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 4
+                },
+                {
+                    "Pozice": 9,
+                    "Jezdec": "Albon",
+                    "Tým": "Williams",
+                    "Body závod": 2,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 2
+                },
+                {
+                    "Pozice": 10,
+                    "Jezdec": "Norris",
+                    "Tým": "McLaren",
+                    "Body závod": 1,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 1
+                },
+                {
+                    "Pozice": 11,
+                    "Jezdec": "Russell",
+                    "Tým": "Mercedes",
+                    "Body závod": 0,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 0
+                },
+                {
+                    "Pozice": 12,
+                    "Jezdec": "Bortoleto",
+                    "Tým": "Audi",
+                    "Body závod": 0,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 0
+                },
+                {
+                    "Pozice": 13,
+                    "Jezdec": "Lawson",
+                    "Tým": "Racing Bulls",
+                    "Body závod": 0,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 0
+                },
+                {
+                    "Pozice": 14,
+                    "Jezdec": "Verstappen",
+                    "Tým": "Red Bull",
+                    "Body závod": 0,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 0
+                },
+                {
+                    "Pozice": 15,
+                    "Jezdec": "Lindblad",
+                    "Tým": "Racing Bulls",
+                    "Body závod": 0,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 0
+                },
+                {
+                    "Pozice": 16,
+                    "Jezdec": "Sainz",
+                    "Tým": "Williams",
+                    "Body závod": 0,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 0
+                },
+                {
+                    "Pozice": 17,
+                    "Jezdec": "Perez",
+                    "Tým": "Cadillac",
+                    "Body závod": 0,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 0
+                },
+                {
+                    "Pozice": 18,
+                    "Jezdec": "Hadjar",
+                    "Tým": "Red Bull",
+                    "Body závod": 0,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 0
+                },
+                {
+                    "Pozice": 19,
+                    "Jezdec": "Raciik53",
+                    "Tým": "Haas",
+                    "Body závod": 0,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 0
+                },
+                {
+                    "Pozice": 20,
+                    "Jezdec": "Antonelli",
+                    "Tým": "Mercedes",
+                    "Body závod": 0,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 0
+                },
+                {
+                    "Pozice": 21,
+                    "Jezdec": "Piastri",
+                    "Tým": "McLaren",
+                    "Body závod": 0,
+                    "Body sprint": 0,
+                    "Bonusy": 0,
+                    "Body": 0
+                },
+                {
+                    "Pozice": 22,
+                    "Jezdec": "Leclerc",
+                    "Tým": "Ferrari",
                     "Body závod": 0,
                     "Body sprint": 0,
                     "Bonusy": 0,
