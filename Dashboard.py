@@ -304,7 +304,16 @@ def render_driver_points_chart(data):
         "Luky ladič ^^",
         "Raciik53",
     ]
-    chart_long = chart_long[chart_long["Jezdec"].isin(human_drivers)]
+    chart_long = chart_long[chart_long["Jezdec"].isin(human_drivers)].copy()
+
+    # Raciik53 nastoupil až od 12. závodu, proto dřívější závody
+    # z jeho datové řady úplně vynecháme.
+    chart_long = chart_long[
+        ~(
+            (chart_long["Jezdec"] == "Raciik53")
+            & (chart_long["Číslo závodu"] < 12)
+        )
+    ]
 
     chart = (
         alt.Chart(chart_long)
