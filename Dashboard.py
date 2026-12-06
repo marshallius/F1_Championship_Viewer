@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 import altair as alt
 
-from models.drivers import DRIVERS
+from models.drivers import DRIVERS, GRID_SIZE
 
 
 DRIVER_COLORS = {
@@ -36,6 +36,7 @@ DRIVER_COLORS = {
     # Haas
     "Bearman": "#BFC4C9",
     "Ocon": "#555C63",
+    "Raciik53": "#858C93",
 
     # Williams
     "Sainz": "#1746D6",
@@ -84,7 +85,9 @@ def calculate_driver_standings(data):
             "Tým": team,
             "Body": 0,
             "Výhry": 0,
-            "Pódia": 0
+            "Pódia": 0,
+            **{f"_R_P{position}": 0 for position in range(1, GRID_SIZE + 1)},
+            **{f"_S_P{position}": 0 for position in range(1, GRID_SIZE + 1)}
         }
         for driver, team in DRIVERS.items()
     }
@@ -102,7 +105,9 @@ def calculate_driver_standings(data):
                     "Tým": team,
                     "Body": 0,
                     "Výhry": 0,
-                    "Pódia": 0
+                    "Pódia": 0,
+                    **{f"_R_P{position}": 0 for position in range(1, GRID_SIZE + 1)},
+                    **{f"_S_P{position}": 0 for position in range(1, GRID_SIZE + 1)}
                 }
 
             standings[driver]["Body"] += points
@@ -113,17 +118,38 @@ def calculate_driver_standings(data):
             if position <= 3:
                 standings[driver]["Pódia"] += 1
 
+            if 1 <= position <= GRID_SIZE:
+                standings[driver][f"_R_P{position}"] += 1
+
+        for sprint_result in race.get("sprint_results", []):
+            sprint_driver = sprint_result.get("Jezdec", "")
+            sprint_position = sprint_result.get("Sprint pozice", 0)
+
+            if sprint_driver not in standings:
+                continue
+
+            if 1 <= sprint_position <= GRID_SIZE:
+                standings[sprint_driver][f"_S_P{sprint_position}"] += 1
+
     table = pd.DataFrame(standings.values())
 
+    race_tiebreak_columns = [
+        f"_R_P{position}" for position in range(1, GRID_SIZE + 1)
+    ]
+    sprint_tiebreak_columns = [
+        f"_S_P{position}" for position in range(1, GRID_SIZE + 1)
+    ]
+
     table = table.sort_values(
-        by=["Body", "Výhry", "Pódia"],
-        ascending=False
+        by=["Body"] + race_tiebreak_columns + sprint_tiebreak_columns,
+        ascending=[False] * (1 + len(race_tiebreak_columns) + len(sprint_tiebreak_columns)),
+        kind="stable"
     )
 
     table.insert(0, "Pořadí", range(1, len(table) + 1))
+    table = table.drop(columns=race_tiebreak_columns + sprint_tiebreak_columns)
 
     return table
-
 
 def calculate_constructor_standings(data):
     teams = sorted(set(DRIVERS.values()))

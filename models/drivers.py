@@ -17,8 +17,10 @@ DRIVERS = {
     "Gasly": "Alpine",
     "Colapinto": "Alpine",
 
+    # Ocon zůstává v historických statistikách, od 12. závodu ho nahrazuje Raciik53.
     "Ocon": "Haas",
     "Bearman": "Haas",
+    "Raciik53": "Haas",
 
     "Albon": "Williams",
     "Sainz": "Williams",
@@ -32,3 +34,7 @@ DRIVERS = {
     "Perez": "Cadillac",
     "Marshall": "Cadillac"
 }
+
+# Aktuální startovní pole od 12. závodu. Ocon zůstává pouze v historickém seznamu.
+ACTIVE_DRIVERS = tuple(driver for driver in DRIVERS if driver != "Ocon")
+GRID_SIZE = 22
