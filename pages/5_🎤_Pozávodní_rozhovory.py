@@ -145,6 +145,3 @@ for race in RACES:
                 """,
                 unsafe_allow_html=True
             )
-
-    if len(images) > 3:
-        st.caption(f"V tomto závodě je nahráno {len(images)} obrázků, zobrazují se první 3.")
