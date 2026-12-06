@@ -127,9 +127,12 @@ for race in RACES:
         )
         continue
 
-    columns = st.columns(3, gap="large")
+    # Do 10. závodu zobrazujeme rozhovory pro tři hráče.
+    # Od 11. závodu (Británie) zobrazujeme čtyři hráče včetně Raciik53.
+    interviews_per_race = 4 if race["number"] >= 11 else 3
+    columns = st.columns(interviews_per_race, gap="large")
 
-    for index, image_path in enumerate(images[:3]):
+    for index, image_path in enumerate(images[:interviews_per_race]):
         with columns[index]:
             st.image(
                 str(image_path),
