@@ -297,6 +297,15 @@ def render_driver_points_chart(data):
         value_name="Body"
     )
 
+    # V grafu zobrazujeme pouze čtyři lidské jezdce.
+    human_drivers = [
+        "Marshall",
+        "Cpt. Franz Hermann",
+        "Luky ladič ^^",
+        "Raciik53",
+    ]
+    chart_long = chart_long[chart_long["Jezdec"].isin(human_drivers)]
+
     chart = (
         alt.Chart(chart_long)
         .mark_line(
@@ -328,13 +337,13 @@ def render_driver_points_chart(data):
                 "Jezdec:N",
                 title="Jezdec",
                 scale=alt.Scale(
-                    domain=list(DRIVER_COLORS.keys()),
-                    range=list(DRIVER_COLORS.values())
+                    domain=human_drivers,
+                    range=[DRIVER_COLORS[driver] for driver in human_drivers]
                 ),
                 legend=alt.Legend(
                     orient="bottom",
                     direction="horizontal",
-                    columns=22,
+                    columns=4,
                     labelLimit=0,
                     symbolSize=120,
                     labelFontSize=15,
