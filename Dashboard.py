@@ -247,24 +247,29 @@ def render_centered_table(df):
         """
         <style>
         .custom-table {
-            width: 85%;
+            width: 100%;
             margin-left: auto;
             margin-right: auto;
             border-collapse: collapse;
-            font-size: 17px;
+            table-layout: auto;
+            font-size: 14px;
         }
 
         .custom-table th {
             text-align: center !important;
-            padding: 10px;
+            padding: 7px 5px;
             background-color: #1f222b;
             border: 1px solid #333842;
+            white-space: normal;
+            overflow-wrap: anywhere;
         }
 
         .custom-table td {
             text-align: center !important;
-            padding: 9px;
+            padding: 7px 5px;
             border: 1px solid #333842;
+            white-space: normal;
+            overflow-wrap: anywhere;
         }
 
         .custom-table tr:nth-child(even) {
@@ -448,35 +453,112 @@ render_driver_points_chart(data)
 
 st.divider()
 
-col1, col2 = st.columns(2)
-
-with col1:
-    st.header("👤 TOP 5 jezdců")
-
-    top_drivers = driver_table.head(5)[
-        [
-            "Pořadí",
-            "Jezdec",
-            "Tým",
-            "Body",
-            "Výhry",
-            "Pódia"
-        ]
+top_drivers = driver_table.head(5)[
+    [
+        "Pořadí",
+        "Jezdec",
+        "Tým",
+        "Body",
+        "Výhry",
+        "Pódia"
     ]
+]
 
-    render_centered_table(top_drivers)
-
-with col2:
-    st.header("🏭 TOP 5 konstruktérů")
-
-    top_constructors = constructor_table.head(5)[
-        [
-            "Pořadí",
-            "Tým",
-            "Body",
-            "Výhry",
-            "Pódia"
-        ]
+top_constructors = constructor_table.head(5)[
+    [
+        "Pořadí",
+        "Tým",
+        "Body",
+        "Výhry",
+        "Pódia"
     ]
+]
 
-    render_centered_table(top_constructors)
+# Responzivní rozložení: na širších obrazovkách vedle sebe,
+# na telefonech pod sebou.
+drivers_html = top_drivers.to_html(index=False, escape=False, classes="custom-table")
+constructors_html = top_constructors.to_html(index=False, escape=False, classes="custom-table")
+
+st.markdown(
+    """
+    <style>
+    .standings-responsive-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+        align-items: start;
+        width: 100%;
+    }
+
+    .standings-responsive-grid .standings-panel {
+        min-width: 0;
+        overflow-x: auto;
+    }
+
+    .standings-responsive-grid h3 {
+        margin-top: 0;
+        margin-bottom: 0.8rem;
+    }
+
+    .standings-responsive-grid .custom-table {
+        width: 100%;
+        margin: 0;
+        border-collapse: collapse;
+        table-layout: auto;
+        font-size: 14px;
+    }
+
+    .standings-responsive-grid .custom-table th {
+        text-align: center !important;
+        padding: 7px 5px;
+        background-color: #1f222b;
+        border: 1px solid #333842;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .standings-responsive-grid .custom-table td {
+        text-align: center !important;
+        padding: 7px 5px;
+        border: 1px solid #333842;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .standings-responsive-grid .custom-table tr:nth-child(even) {
+        background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    .standings-responsive-grid .custom-table tr:nth-child(odd) {
+        background-color: rgba(255, 255, 255, 0.01);
+    }
+
+    @media (max-width: 768px) {
+        .standings-responsive-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.25rem;
+        }
+
+        .standings-responsive-grid .custom-table {
+            font-size: 12px;
+        }
+
+        .standings-responsive-grid .custom-table th,
+        .standings-responsive-grid .custom-table td {
+            padding: 6px 4px;
+        }
+    }
+    </style>
+    <div class="standings-responsive-grid">
+        <section class="standings-panel">
+            <h3>👤 TOP 5 jezdců</h3>
+    """ + drivers_html + """
+        </section>
+        <section class="standings-panel">
+            <h3>🏭 TOP 5 konstruktérů</h3>
+    """ + constructors_html + """
+        </section>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
